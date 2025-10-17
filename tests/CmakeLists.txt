@@ -1,0 +1,35 @@
+cmake_minimum_required(VERSION 3.14)
+project(HungarianTests LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+include(FetchContent)
+FetchContent_Declare(
+    googletest
+    URL https://github.com/google/googletest/archive/refs/tags/v1.17.0.zip
+)
+FetchContent_MakeAvailable(googletest)
+
+enable_testing()
+
+add_executable(HungarianTests
+    Analyzer/AnalyzerTests.cpp
+    Matrix/MatrixTests.cpp
+    LineMatrix/LineMatrixTests.cpp
+    Liner/LinerTests.cpp
+    Reducer/ReducerTests.cpp
+)
+
+target_link_libraries(HungarianTests PRIVATE 
+    GTest::gtest 
+    GTest::gtest_main
+    Analyzer
+    Matrix
+    LineMatrix
+    Liner
+    Reducer
+)
+
+include(GoogleTest)
+gtest_discover_tests(HungarianTests)

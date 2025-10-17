@@ -1,0 +1,7 @@
+# Указываем, что это подпроект (библиотека или исполняемый файл)
+add_library(SmartReducer
+    SmartReducer.cpp
+    SmartReducer.h
+)
+
+target_include_directories(SmartReducer PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})

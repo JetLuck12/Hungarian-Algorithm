@@ -1,0 +1,14 @@
+# Указываем, что это подпроект (библиотека или исполняемый файл)
+add_library(Liner
+    Liner.cpp
+    Liner.h
+)
+
+target_link_libraries(Liner 
+    PUBLIC LineMatrix   # PUBLIC - LineMatrix используется в Liner.h
+    PRIVATE Analyzer    # PRIVATE - Analyzer используется только в Liner.cpp
+)
+
+target_include_directories(Liner PUBLIC 
+    ${CMAKE_CURRENT_SOURCE_DIR}  # Доступ к Liner.h
+)

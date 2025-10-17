@@ -1,0 +1,13 @@
+# Указываем, что это подпроект (библиотека или исполняемый файл)
+add_library(Analyzer
+    Analyzer.cpp
+    Analyzer.h
+)
+
+target_link_libraries(Analyzer PUBLIC 
+    Matrix
+)
+
+target_include_directories(Analyzer PUBLIC 
+    ${CMAKE_CURRENT_SOURCE_DIR}  # Доступ к Analyzer.h
+)

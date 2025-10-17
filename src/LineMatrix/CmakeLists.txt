@@ -1,0 +1,13 @@
+# Указываем, что это подпроект (библиотека или исполняемый файл)
+add_library(LineMatrix
+    LineMatrix.cpp
+    LineMatrix.h
+)
+
+target_link_libraries(LineMatrix PUBLIC 
+    Matrix 
+)
+
+target_include_directories(LineMatrix PUBLIC 
+    ${CMAKE_CURRENT_SOURCE_DIR}  # Доступ к LineMatrix.h
+)

@@ -1,0 +1,7 @@
+add_subdirectory(Analyzer)
+add_subdirectory(LineMatrix)
+add_subdirectory(Liner)
+add_subdirectory(Manager)
+add_subdirectory(Matrix)
+add_subdirectory(Reducer)
+add_subdirectory(SmartReducer)

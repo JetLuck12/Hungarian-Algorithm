@@ -1,0 +1,14 @@
+# Указываем, что это подпроект (библиотека или исполняемый файл)
+add_library(Reducer
+    Reducer.cpp
+    Reducer.h
+)
+
+target_link_libraries(Reducer 
+    PUBLIC Matrix
+    PUBLIC Analyzer
+)
+
+target_include_directories(Reducer PUBLIC 
+    ${CMAKE_CURRENT_SOURCE_DIR}
+)
